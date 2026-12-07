@@ -29,6 +29,9 @@ export const WHERE_TO_FIND_US = [
 
 export const CONTACT_FORM = {
   recipientEmail: CLUB.contactEmail,
+  // Serverless Brevo relay URL (defaults to '/api/brevo-email' on Vercel, or set
+  // VITE_BREVO_ENDPOINT when deploying static frontend to GitHub Pages).
+  brevoEndpoint: import.meta.env?.VITE_BREVO_ENDPOINT || '/api/brevo-email',
   customEndpoint: '',
 
   inquiryTypes: [

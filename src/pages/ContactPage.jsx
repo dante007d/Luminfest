@@ -92,6 +92,7 @@ export default function ContactPage({ routeParams = {}, onNavigate }) {
 
   const [recipientEmail, setRecipientEmail] = useState(CONTACT_FORM.recipientEmail)
   const [status, setStatus] = useState('idle') // idle | sending | sent | fallback
+  const [providerUsed, setProviderUsed] = useState('brevo')
   const [errorMsg, setErrorMsg] = useState('')
   const [copiedId, setCopiedId] = useState('')
 
@@ -167,8 +168,42 @@ export default function ContactPage({ routeParams = {}, onNavigate }) {
     setErrorMsg('')
 
     const targetInbox = recipientEmail.trim() || CONTACT_FORM.recipientEmail
-    const endpoint = CONTACT_FORM.customEndpoint || `https://formsubmit.co/ajax/${encodeURIComponent(targetInbox)}`
+    const brevoPayload = {
+      mode: 'inbound',
+      notifyInbox: targetInbox,
+      name: form.name,
+      email: form.email,
+      phone: form.phone || 'Not provided',
+      department: form.department || 'Not provided',
+      year: form.year,
+      inquiryType: form.inquiryType,
+      event: form.event,
+      tracks: form.tracks.length ? form.tracks.join(', ') : 'None selected',
+      handle: form.handle || 'Not provided',
+      message: form.message,
+    }
 
+    // 1. Try Brevo serverless automation first (sends confirmation email FROM you TO the visitor + notifies you)
+    if (CONTACT_FORM.brevoEndpoint) {
+      try {
+        const brevoRes = await fetch(CONTACT_FORM.brevoEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(brevoPayload),
+        })
+        const brevoData = await brevoRes.json().catch(() => ({}))
+        if (brevoRes.ok && brevoData.ok) {
+          setProviderUsed('Brevo')
+          setStatus('sent')
+          return
+        }
+      } catch {
+        // Fall through to FormSubmit when serverless endpoint isn't deployed on static preview
+      }
+    }
+
+    // 2. Fallback: FormSubmit AJAX
+    const endpoint = CONTACT_FORM.customEndpoint || `https://formsubmit.co/ajax/${encodeURIComponent(targetInbox)}`
     const payload = {
       _subject: mailSubject,
       _replyto: form.email,
@@ -200,6 +235,7 @@ export default function ContactPage({ routeParams = {}, onNavigate }) {
       if (!response.ok || data.success === 'false' || data.success === false) {
         throw new Error(data.message || `Server responded ${response.status}`)
       }
+      setProviderUsed('FormSubmit')
       setStatus('sent')
     } catch (err) {
       setErrorMsg(
@@ -226,7 +262,31 @@ export default function ContactPage({ routeParams = {}, onNavigate }) {
     setOutError('')
     setOutStatus('sending')
 
-    // FormSubmit can send to a verified single address, whereas Gmail Compose handles ANY people immediately.
+    // 1. Try Brevo serverless endpoint first to email all listed recipients directly
+    if (CONTACT_FORM.brevoEndpoint) {
+      try {
+        const brevoRes = await fetch(CONTACT_FORM.brevoEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            mode: 'outbound',
+            recipients,
+            subject: outSubject,
+            message: outBody,
+          }),
+        })
+        const brevoData = await brevoRes.json().catch(() => ({}))
+        if (brevoRes.ok && brevoData.ok) {
+          setProviderUsed('Brevo')
+          setOutStatus('sent')
+          return
+        }
+      } catch {
+        // Fall through to FormSubmit / Gmail Compose
+      }
+    }
+
+    // 2. Single-recipient FormSubmit fallback or instant Gmail Compose
     if (recipients.length === 1) {
       try {
         const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipients[0])}`, {
@@ -248,11 +308,12 @@ export default function ContactPage({ routeParams = {}, onNavigate }) {
         if (!res.ok || data.success === 'false' || data.success === false) {
           throw new Error(data.message || 'Recipient inbox is not yet activated on FormSubmit')
         }
+        setProviderUsed('FormSubmit')
         setOutStatus('sent')
         return
       } catch (err) {
         setOutError(
-          `${err?.message || 'Direct relay unavailable for unverified recipient'} — click "Open in Gmail" below to send straight from ${CLUB.contactEmail} to ${recipients.join(', ')}!`,
+          `${err?.message || 'Brevo API not yet configured on server'} — click "Open & Send in Gmail" below to send straight from ${CLUB.contactEmail} to ${recipients.join(', ')}!`,
         )
         setOutStatus('fallback')
         return
@@ -260,7 +321,7 @@ export default function ContactPage({ routeParams = {}, onNavigate }) {
     }
 
     setOutError(
-      `Ready to email ${recipients.length} recipients (${recipients.join(', ')}). Click "Open in Gmail" below to dispatch directly from your Gmail!`,
+      `Ready to email ${recipients.length} recipients (${recipients.join(', ')}). Click "Open & Send in Gmail" below, or configure BREVO_API_KEY on Vercel (see BREVO_SETUP.md) to send via Brevo!`,
     )
     setOutStatus('fallback')
   }
@@ -348,10 +409,11 @@ export default function ContactPage({ routeParams = {}, onNavigate }) {
                       <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-green text-cream shadow-md">
                         <LuSparkles aria-hidden="true" className="size-8" />
                       </div>
-                      <h2 className="mt-5 font-sans text-3xl font-black text-ink">Message Sent!</h2>
+                      <h2 className="mt-5 font-sans text-3xl font-black text-ink">Message Sent via {providerUsed}!</h2>
                       <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-muted">
-                        Your details have been submitted to <span className="font-semibold text-ink">{recipientEmail}</span>{' '}
-                        (and a confirmation auto-reply was scheduled for <span className="font-semibold text-ink">{form.email}</span>).
+                        Your details were delivered to <span className="font-semibold text-ink">{recipientEmail}</span>, and an
+                        automated confirmation email was sent from <span className="font-semibold text-ink">{CLUB.contactEmail}</span>{' '}
+                        to <span className="font-semibold text-ink">{form.email}</span>.
                       </p>
 
                       <div className="mx-auto mt-6 max-w-lg rounded-xl border border-ink/10 bg-cream p-4 text-left text-xs text-ink">
@@ -736,7 +798,7 @@ export default function ContactPage({ routeParams = {}, onNavigate }) {
 
                     {outStatus === 'sent' && (
                       <div role="status" className="rounded-xl border-2 border-green bg-note-green p-4 text-sm font-semibold text-ink">
-                        Email dispatched to {toPeople} via FormSubmit!
+                        Email dispatched to {toPeople} via {providerUsed}!
                       </div>
                     )}
 
