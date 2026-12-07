@@ -1,13 +1,12 @@
+import nodemailer from 'nodemailer'
+
 /*
- * Serverless API route for Brevo (https://www.brevo.com) automated emails.
- * Deployable directly on Vercel (/api/brevo-email) or adapted to any Node host.
+ * Serverless API route for Brevo automated emails (works on Vercel & Vite local dev).
+ * Supports BOTH:
+ *   1) Brevo SMTP Relay (smtp-relay.brevo.com:587) via BREVO_SMTP_USER + BREVO_SMTP_PASS (xsmtpsib-...)
+ *   2) Brevo REST API v3 via BREVO_API_KEY (xkeysib-...)
  *
- * Required environment variables (NEVER expose these in client-side code):
- *   BREVO_API_KEY      - Your Brevo v3 API key (xkeysib-...)
- *   BREVO_SENDER_EMAIL - Verified sender in Brevo (defaults to vinnv902@gmail.com)
- *   BREVO_SENDER_NAME  - Sender display name (defaults to LuminaFest 2026)
- *   BREVO_LIST_ID      - Optional numeric Brevo Contact List ID for auto-sync
- *   ALLOWED_ORIGIN     - Optional CORS origin (defaults to '*')
+ * Keep credentials strictly in environment variables (.env.local locally, Vercel Env Vars in production).
  */
 
 const BREVO_SMTP_URL = 'https://api.brevo.com/v3/smtp/email'
@@ -22,7 +21,7 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;')
 }
 
-async function brevoPost(url, apiKey, body) {
+async function brevoRestPost(url, apiKey, body) {
   const res = await fetch(url, {
     method: 'POST',
     headers: {
@@ -41,6 +40,41 @@ async function brevoPost(url, apiKey, body) {
   return data
 }
 
+function createSmtpTransporter() {
+  const pass = process.env.BREVO_SMTP_PASS
+  if (!pass) return null
+  const host = process.env.BREVO_SMTP_HOST || 'smtp-relay.brevo.com'
+  const port = Number(process.env.BREVO_SMTP_PORT) || 587
+  const user = process.env.BREVO_SMTP_USER || ''
+  return nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    auth: { user, pass },
+  })
+}
+
+async function sendMailUnified({ transporter, apiKey, senderName, senderEmail, to, replyTo, subject, htmlContent }) {
+  if (transporter) {
+    const info = await transporter.sendMail({
+      from: `"${senderName}" <${senderEmail}>`,
+      to: to.map((t) => (t.name ? `"${t.name}" <${t.email}>` : t.email)).join(', '),
+      replyTo: replyTo?.name ? `"${replyTo.name}" <${replyTo.email}>` : replyTo?.email,
+      subject,
+      html: htmlContent,
+    })
+    return { messageId: info.messageId || null }
+  }
+
+  return brevoRestPost(BREVO_SMTP_URL, apiKey, {
+    sender: { name: senderName, email: senderEmail },
+    to,
+    replyTo,
+    subject,
+    htmlContent,
+  })
+}
+
 export default async function handler(req, res) {
   const origin = process.env.ALLOWED_ORIGIN || '*'
   res.setHeader('Access-Control-Allow-Origin', origin)
@@ -54,11 +88,13 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, error: 'Method not allowed' })
   }
 
+  const transporter = createSmtpTransporter()
   const apiKey = process.env.BREVO_API_KEY
-  if (!apiKey) {
+
+  if (!transporter && !apiKey) {
     return res.status(501).json({
       ok: false,
-      error: 'BREVO_API_KEY is not configured on the server yet.',
+      error: 'Brevo credentials are not configured (set BREVO_SMTP_PASS or BREVO_API_KEY).',
     })
   }
 
@@ -88,15 +124,22 @@ export default async function handler(req, res) {
         </div>
       `
 
-      const result = await brevoPost(BREVO_SMTP_URL, apiKey, {
-        sender: { name: senderName, email: senderEmail },
+      const result = await sendMailUnified({
+        transporter,
+        apiKey,
+        senderName,
+        senderEmail,
         to: recipients.map((email) => ({ email })),
         replyTo: { name: senderName, email: senderEmail },
         subject,
         htmlContent,
       })
 
-      return res.status(200).json({ ok: true, provider: 'brevo', messageId: result.messageId || null })
+      return res.status(200).json({
+        ok: true,
+        provider: transporter ? 'Brevo SMTP' : 'Brevo API',
+        messageId: result.messageId || null,
+      })
     }
 
     // Mode A: Visitor filled out the form -> notify organizer AND auto-email the visitor
@@ -116,7 +159,6 @@ export default async function handler(req, res) {
       return res.status(400).json({ ok: false, error: 'Name, email, and message are required.' })
     }
 
-    // 1. Send automated confirmation email FROM you TO the person who filled the form
     const visitorHtml = `
       <div style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto;padding:28px;background:#070b12;color:#f1f5f9;border-radius:16px;border:1px solid #1e293b;">
         <p style="margin:0;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#22d3ee;font-weight:700;">LuminaFest 2026 · Confirmation</p>
@@ -136,15 +178,6 @@ export default async function handler(req, res) {
       </div>
     `
 
-    const visitorMailPromise = brevoPost(BREVO_SMTP_URL, apiKey, {
-      sender: { name: senderName, email: senderEmail },
-      to: [{ email, name }],
-      replyTo: { name: senderName, email: senderEmail },
-      subject: `Confirmation: ${inquiryType} — ${eventName} (${senderName})`,
-      htmlContent: visitorHtml,
-    })
-
-    // 2. Send full form details notification TO your Gmail
     const adminHtml = `
       <div style="font-family:Inter,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:12px;">
         <h2 style="margin:0 0 14px;color:#be123c;">New Form Submission — ${escapeHtml(inquiryType)}</h2>
@@ -162,33 +195,48 @@ export default async function handler(req, res) {
       </div>
     `
 
-    const adminMailPromise = brevoPost(BREVO_SMTP_URL, apiKey, {
-      sender: { name: senderName, email: senderEmail },
+    const visitorMailPromise = sendMailUnified({
+      transporter,
+      apiKey,
+      senderName,
+      senderEmail,
+      to: [{ email, name }],
+      replyTo: { name: senderName, email: senderEmail },
+      subject: `Confirmation: ${inquiryType} — ${eventName} (${senderName})`,
+      htmlContent: visitorHtml,
+    })
+
+    const adminMailPromise = sendMailUnified({
+      transporter,
+      apiKey,
+      senderName,
+      senderEmail,
       to: [{ email: notifyInbox, name: senderName }],
       replyTo: { email, name },
       subject: `[LuminaFest] ${inquiryType} — ${name}`,
       htmlContent: adminHtml,
     })
 
-    // 3. Optionally add/update contact in Brevo Contacts List (triggers Brevo Automations!)
     const listId = Number(process.env.BREVO_LIST_ID)
-    const contactPromise = brevoPost(BREVO_CONTACTS_URL, apiKey, {
-      email,
-      attributes: {
-        FIRSTNAME: name.split(' ')[0] || name,
-        LASTNAME: name.split(' ').slice(1).join(' ') || '',
-        SMS: phone !== 'Not provided' ? phone : undefined,
-        EVENT: eventName,
-      },
-      ...(Number.isFinite(listId) && listId > 0 ? { listIds: [listId] } : {}),
-      updateEnabled: true,
-    }).catch(() => null)
+    const contactPromise = apiKey
+      ? brevoRestPost(BREVO_CONTACTS_URL, apiKey, {
+          email,
+          attributes: {
+            FIRSTNAME: name.split(' ')[0] || name,
+            LASTNAME: name.split(' ').slice(1).join(' ') || '',
+            SMS: phone !== 'Not provided' ? phone : undefined,
+            EVENT: eventName,
+          },
+          ...(Number.isFinite(listId) && listId > 0 ? { listIds: [listId] } : {}),
+          updateEnabled: true,
+        }).catch(() => null)
+      : Promise.resolve(null)
 
     const [visitorRes, adminRes] = await Promise.all([visitorMailPromise, adminMailPromise, contactPromise])
 
     return res.status(200).json({
       ok: true,
-      provider: 'brevo',
+      provider: transporter ? 'Brevo SMTP' : 'Brevo API',
       visitorMessageId: visitorRes.messageId || null,
       adminMessageId: adminRes.messageId || null,
     })

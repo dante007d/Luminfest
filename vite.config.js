@@ -1,17 +1,64 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
+function localBrevoDevApi() {
+  return {
+    name: 'local-brevo-dev-api',
+    configureServer(server) {
+      // Load .env.local (BREVO_SMTP_*) into process.env for local dev server only
+      const env = loadEnv(server.config.mode, server.config.root, '')
+      for (const [k, v] of Object.entries(env)) {
+        if (k.startsWith('BREVO_') && !process.env[k]) {
+          process.env[k] = v
+        }
+      }
+
+      server.middlewares.use('/api/brevo-email', async (req, res, next) => {
+        if (req.method !== 'POST' && req.method !== 'OPTIONS') {
+          return next()
+        }
+
+        try {
+          const chunks = []
+          for await (const chunk of req) chunks.push(chunk)
+          req.body = Buffer.concat(chunks).toString('utf8')
+
+          const wrappedRes = {
+            setHeader: (k, v) => res.setHeader(k, v),
+            status(code) {
+              res.statusCode = code
+              return wrappedRes
+            },
+            json(payload) {
+              res.setHeader('Content-Type', 'application/json')
+              res.end(JSON.stringify(payload))
+              return wrappedRes
+            },
+            end(data) {
+              res.end(data)
+              return wrappedRes
+            },
+          }
+
+          const { default: handler } = await import('./api/brevo-email.js')
+          await handler(req, wrappedRes)
+        } catch (err) {
+          res.statusCode = 500
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ ok: false, error: err?.message || 'Local Brevo middleware error' }))
+        }
+      })
+    },
+  }
+}
+
 export default defineConfig({
-  // Relative asset paths, so the built site works from any folder: a custom
-  // domain root, or a sub-path like https://<user>.github.io/gamesmiths/.
   base: './',
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), localBrevoDevApi()],
   build: {
     rollupOptions: {
       output: {
-        // Libraries go in their own file, so editing the site's text doesn't
-        // make returning visitors re-download React and the animation library.
         manualChunks(id) {
           if (/node_modules[\\/](react|react-dom|scheduler|motion|motion-dom|motion-utils|framer-motion)[\\/]/.test(id)) {
             return 'vendor'
