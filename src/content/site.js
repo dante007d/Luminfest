@@ -8,8 +8,9 @@ export const CLUB = {
   college: 'Grand Innovation Campus · Bengaluru',
   location: 'Main Auditorium & Creative Pavilion, Grand Innovation Campus, Bengaluru 560001',
   meetups: 'November 14–16, 2026 · 9:30 AM – 9:30 PM IST (Three Days Live)',
-  // TODO(launch): update with the exact destination email for form submissions.
-  contactEmail: 'hello@luminafest.example',
+  contactEmail: 'vinnv902@gmail.com',
+  phone: '+91 93802 94998',
+  phoneHref: 'tel:+919380294998',
 }
 
 export const LOGO = {
@@ -21,7 +22,6 @@ export const LOGO = {
 export const logoSrc = LOGO.file
 export const logoMarkSrc = LOGO.mark
 
-// Top navigation links across pages and key Home sections.
 export const NAV_ITEMS = [
   { id: 'home', label: 'Home', href: '#/', page: 'home', section: null },
   { id: 'about', label: 'About', href: '#about', page: 'home', section: 'about' },
@@ -30,7 +30,6 @@ export const NAV_ITEMS = [
   { id: 'contact', label: 'Contact', href: '#/contact', page: 'contact', section: null },
 ]
 
-// Chapters shown in the header as you scroll on the Home page.
 export const CHAPTERS = [
   { label: 'Welcome', ids: ['top'] },
   { label: 'Highlights', ids: ['pillars'] },

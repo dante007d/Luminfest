@@ -1,4 +1,4 @@
-import { LuArrowUpRight, LuMapPin } from 'react-icons/lu'
+import { LuMail, LuMapPin, LuPhone } from 'react-icons/lu'
 import { FOOTER } from '../content/copy.js'
 import { WHERE_TO_FIND_US } from '../content/links.js'
 import { CLUB, NAV_ITEMS, logoMarkSrc } from '../content/site.js'
@@ -17,7 +17,7 @@ export default function Footer({ onNavigate }) {
     <SectionContext value={{ id: null, tone: 'dark' }}>
       <footer className="tone-dark border-t border-white/10 bg-[#050810] py-16 text-muted-cream">
         <Container>
-          <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr_1.4fr]">
+          <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr_1.3fr]">
             <div>
               <a
                 href="#/"
@@ -72,30 +72,22 @@ export default function Footer({ onNavigate }) {
 
             <div>
               <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-blue-light">
-                Where We Can Be Found
+                Email &amp; Contact
               </h2>
-              <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+              <ul className="mt-4 grid gap-3">
                 {WHERE_TO_FIND_US.map((channel) => {
-                  const Icon = channel.icon
+                  const Icon = channel.id === 'email' ? LuMail : LuPhone
                   return (
                     <li key={channel.id}>
                       <a
                         href={channel.href}
-                        target={channel.external ? '_blank' : undefined}
-                        rel={channel.external ? 'noopener noreferrer' : undefined}
-                        className="group flex items-center gap-3 rounded-xl border border-white/10 bg-dark-panel/70 px-3.5 py-2.5 transition-colors hover:border-blue-light/50 hover:bg-dark-panel"
+                        className="group flex items-center gap-3 rounded-xl border border-white/10 bg-dark-panel/70 px-4 py-3 transition-colors hover:border-blue-light/50 hover:bg-dark-panel"
                       >
-                        <Icon aria-hidden="true" className="size-4 shrink-0 text-blue-light" />
+                        <Icon aria-hidden="true" className="size-5 shrink-0 text-blue-light" />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-xs font-semibold text-cream">{channel.label}</span>
-                          <span className="block truncate text-[0.7rem] text-muted-cream">{channel.detail}</span>
+                          <span className="block truncate text-sm font-medium text-blue-light">{channel.detail}</span>
                         </span>
-                        {channel.external && (
-                          <LuArrowUpRight
-                            aria-hidden="true"
-                            className="size-3.5 shrink-0 text-muted-cream transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-light"
-                          />
-                        )}
                       </a>
                     </li>
                   )
