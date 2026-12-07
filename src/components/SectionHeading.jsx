@@ -1,19 +1,13 @@
 import { cn } from '../lib/cn.js'
 import { useSection, useTone } from '../lib/section.js'
 import ScrambleText from './anim/ScrambleText.jsx'
-import { DoodleArrowDown, ScribbleUnderline } from './Doodles.jsx'
 
-/**
- * Kicker + brush-lettered h2 + optional handwritten note + intro.
- * `title` can be a string or JSX (e.g. a circled word).
- */
 export default function SectionHeading({
   kicker,
   title,
   note,
   intro,
   align = 'left',
-  underline = true,
   wide = false,
   className,
   children,
@@ -24,35 +18,30 @@ export default function SectionHeading({
   return (
     <div className={cn(wide ? 'max-w-5xl' : 'max-w-3xl', center && 'mx-auto text-center', className)}>
       {kicker && (
-        <p className={cn('kicker', t.kicker)}>
+        <p className={cn('kicker flex items-center gap-2', center && 'justify-center', tone === 'cream' ? 'text-blue' : 'text-blue-light')}>
+          <span aria-hidden="true" className={cn('inline-block h-2 w-2 rounded-full', tone === 'cream' ? 'bg-blue' : 'bg-blue-light')} />
           <ScrambleText text={kicker} />
         </p>
       )}
-      <div className={cn('mt-2 flex flex-wrap items-end gap-x-6 gap-y-1', center && 'justify-center')}>
+      <div className={cn('mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2', center && 'justify-center')}>
         <h2
           id={id ? `${id}-title` : undefined}
-          className={cn('text-balance font-marker text-[2.5rem] leading-[1.05] sm:text-5xl lg:text-[3.25rem]', t.heading)}
+          className={cn('text-balance font-sans text-4xl font-black tracking-tight sm:text-5xl', t.heading)}
         >
           {title}
         </h2>
         {note && (
-          <p
+          <span
             className={cn(
-              'flex -rotate-3 items-center gap-1 pb-1 font-hand text-2xl sm:text-[1.7rem]',
-              tone === 'cream' ? 'text-ink' : 'text-cream',
+              'rounded-full px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider',
+              tone === 'cream' ? 'bg-ink/8 text-ink' : 'bg-white/10 text-blue-light',
             )}
           >
             {note}
-            <DoodleArrowDown className="h-9 w-6" />
-          </p>
+          </span>
         )}
       </div>
-      {underline && (
-        <ScribbleUnderline
-          className={cn('mt-1 h-3.5 w-44 sm:w-60', tone === 'cream' ? 'text-red-bright' : 'text-ember', center && 'mx-auto')}
-        />
-      )}
-      {intro && <p className={cn('mt-5 max-w-3xl text-lg leading-relaxed', t.body, center && 'mx-auto')}>{intro}</p>}
+      {intro && <p className={cn('mt-4 max-w-3xl text-lg leading-relaxed', t.body, center && 'mx-auto')}>{intro}</p>}
       {children}
     </div>
   )

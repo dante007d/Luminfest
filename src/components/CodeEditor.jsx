@@ -6,7 +6,7 @@ import { usePauseOffscreen } from '../lib/usePauseOffscreen.js'
 import { useReducedMotionSafe } from '../lib/useReducedMotionSafe.js'
 
 const TOKEN =
-  /(#.*$)|("[^"]*")|\b(extends|const|var|func|if|not|and|or|return|elif|else|for|in|while)\b|\b([A-Z][A-Za-z0-9_]*)\b|\b([a-z_][a-z0-9_]*)(?=\()|(-?\b\d+(?:\.\d+)?\b)/gm
+  /(\/\/.*$)|('[^']*'|"[^"]*")|\b(export|function|const|let|var|if|else|return|for|while)\b|\b([A-Z][A-Za-z0-9_]*)\b|\b([a-z_][a-zA-Z0-9_]*)(?=\()|(-?\b\d+(?:\.\d+)?\b)/gm
 
 const STYLES = {
   comment: 'text-muted-cream italic',

@@ -1,420 +1,395 @@
 import {
-  GiAnvilImpact,
-  GiCampfire,
-  GiConsoleController,
-  GiCrossedSwords,
-  GiCube,
-  GiDiceTwentyFacesOne,
-  GiDramaMasks,
-  GiGamepad,
-  GiGearHammer,
-  GiGears,
-  GiHammerDrop,
-  GiHourglass,
-  GiInfinity,
-  GiLaurelsTrophy,
-  GiMegaphone,
-  GiPaintBrush,
-  GiPaintBucket,
-  GiPalette,
-  GiPencilRuler,
-  GiRocketFlight,
-  GiThreeFriends,
-  GiTombstone,
-  GiTrophyCup,
-} from 'react-icons/gi'
-import { GAME_GENRES } from './games.js'
+  LuAward,
+  LuBrush,
+  LuCalendar,
+  LuCamera,
+  LuCode,
+  LuCompass,
+  LuCpu,
+  LuFilm,
+  LuFlame,
+  LuGlobe,
+  LuHeart,
+  LuLayers,
+  LuLightbulb,
+  LuMic,
+  LuMusic,
+  LuPalette,
+  LuRocket,
+  LuSparkles,
+  LuStar,
+  LuUsers,
+  LuZap,
+} from 'react-icons/lu'
+import { EVENT_ZONES } from './games.js'
 
 /*
- * ALL PAGE COPY LIVES HERE, grouped by section, top to bottom.
- * Edit the text freely; the layout code in src/sections/ doesn't need to change.
- *
- * Icons come from Game Icons via react-icons: browse https://react-icons.github.io/react-icons/icons/gi/
- * Colours are one of: 'red', 'blue', 'gold', 'purple', 'green'.
- * Event dates live in events.js and the game genres in games.js.
+ * ALL PAGE COPY FOR LUMINAFEST 2026.
  */
 
-// The three pillars. Used for the hero chips and the event tags.
 export const PILLARS = {
-  play: { label: 'Play', icon: GiGamepad, color: 'red' },
-  build: { label: 'Build', icon: GiAnvilImpact, color: 'blue' },
-  create: { label: 'Create', icon: GiPaintBrush, color: 'gold' },
+  play: { label: 'Inspire', icon: LuMic, color: 'red' },
+  build: { label: 'Build', icon: LuCpu, color: 'blue' },
+  create: { label: 'Exhibit', icon: LuPalette, color: 'gold' },
 }
 
 // 1. HERO
 export const HERO = {
-  eyebrow: 'Gamesmiths · BEC Digital Arts Club',
-  headline: ['Same games.', 'New friends.', 'A better'],
-  headlineAccent: 'you.',
-  // The tagline flips through these words. Screen readers get the full line below.
-  taglineStart: 'Every legend starts as',
-  flipWords: ['a blank canvas', 'a rough sketch', 'a broken build', 'an unranked noob'],
-  taglineAccent: 'Let’s forge yours.',
-  srTagline: 'Every legend starts as a blank canvas — or an unranked noob. Let’s forge yours.',
+  eyebrow: 'LuminaFest 2026 · Nov 14–16 · Innovation & Cultural Summit',
+  headline: ['Big ideas.', 'Bold stage.', 'A brighter'],
+  headlineAccent: 'spark.',
+  taglineStart: 'Every movement starts with',
+  flipWords: ['a blank stage', 'a rough sketch', 'an open mic', 'a shared idea'],
+  taglineAccent: 'Let’s ignite yours.',
+  srTagline: 'Every movement starts with a blank stage — or a shared idea. Let’s ignite yours.',
   scrollHint: 'Scroll to explore',
 
-  // The corkboard of notes beside the headline
   board: {
-    todoTitle: 'To do:',
+    todoTitle: 'Festival Checklist:',
     todo: [
-      { text: 'Play', done: true },
-      { text: 'Build', done: true },
-      { text: 'Create', done: true },
-      { text: 'Make friends', done: true },
-      { text: 'Pass the sem', done: true },
-      { text: 'Repeat', done: false },
+      { text: 'Keynotes', done: true },
+      { text: 'Hands-on Labs', done: true },
+      { text: 'Art Pavilion', done: true },
+      { text: 'Meet Creators', done: true },
+      { text: 'Night Concert', done: true },
+      { text: 'Aftermovie', done: false },
     ],
-    stamp: ['Git gud', '(together)'],
-    note: 'Just one more match…',
-    clock: { time: '3:27 AM', caption: 'Still coding…' },
-    skillIssue: ['Skill issue?', 'Join Gamesmiths.'],
-    sticky: ['Good games.', 'Better people.'],
+    stamp: ['Live Now', 'Nov 14–16'],
+    note: 'Doors open at 9:30 AM sharp!',
+    clock: { time: '10:00 AM', caption: 'Opening Keynote…' },
+    skillIssue: ['New to the fest?', 'All tracks open.'],
+    sticky: ['Bold ideas.', 'Brighter people.'],
   },
 }
 
-// The strip under the hero. Honest numbers only. Swap in real ones (members,
-// events run) once you have them.
 export const STATS = [
-  { value: '3', label: 'Pillars: play, build, create', icon: GiAnvilImpact },
-  { value: `${GAME_GENRES.length}`, label: 'Game genres we play', icon: GiGamepad },
-  { value: '48h', label: 'Game jams (bring snacks)', icon: GiHourglass },
-  { value: '∞', label: 'Memories (and rage moments)', icon: GiInfinity },
+  { value: '4', label: 'Main festival pillars', icon: LuSparkles },
+  { value: `${EVENT_ZONES.length}`, label: 'Interactive event zones', icon: LuCompass },
+  { value: '72h', label: 'Continuous festival energy', icon: LuCalendar },
+  { value: '∞', label: 'Stories & collaborations', icon: LuFlame },
 ]
 
-// The two tape strips that scroll past under the hero (speed follows your scrolling)
 export const MARQUEE = {
-  pillars: ['Play', 'Build', 'Create', 'Jam', 'Git gud', 'Ship it', 'Respawn'],
-  tools: ['Godot', 'GDScript', 'Git', 'Krita', 'Procreate', 'Layers', 'Ctrl+Z', 'Playtests'],
+  pillars: ['Keynotes', 'Labs', 'Exhibits', 'Concerts', 'Films', 'Design', 'Connect'],
+  tools: ['Photography', 'Robotics', 'Motion Art', 'Live Music', 'AI Studio', 'Stagecraft', 'Storytelling', 'Networking'],
 }
 
-// 2. WHAT WE ACTUALLY DO (the four coloured cards)
+// 2. WHAT ACTUALLY HAPPENS AT THE EVENT
 export const WHAT_WE_DO = {
-  kicker: 'Three pillars, one forge',
-  title: 'What We Actually Do',
+  kicker: 'Four stages, one summit',
+  title: 'What Happens at LuminaFest',
   cards: [
     {
-      title: 'Play',
+      title: 'Inspire',
       color: 'red',
-      icon: GiGamepad,
-      badge: GiTrophyCup,
-      text: 'Weekly casual sessions and ranked ladders, from shooters and MOBAs to RPGs, indie gems and story-driven games.',
-      tag: 'Weekly',
+      icon: LuMic,
+      badge: LuSparkles,
+      text: 'Main-stage keynotes, founder fireside chats, and live creative panels with speakers shaping tech, media, and design.',
+      tag: 'Keynotes',
     },
     {
       title: 'Build',
       color: 'blue',
-      icon: GiAnvilImpact,
-      badge: GiGearHammer,
-      text: 'Hands-on game dev workshops starting in Godot — from your first cube to your first playable build.',
+      icon: LuCpu,
+      badge: LuCode,
+      text: 'Hands-on engineering sprints, robotics demos, and interactive design labs where attendees prototype working projects live.',
       tag: 'Workshops',
     },
     {
-      title: 'Create',
+      title: 'Exhibit',
       color: 'gold',
-      icon: GiPaintBrush,
-      badge: GiPalette,
-      text: 'Digital art sessions — illustration, character design, and concept art for the games and content we ship.',
-      tag: 'Art sessions',
+      icon: LuPalette,
+      badge: LuCamera,
+      text: 'Walk-through digital light installations, indie short-film screenings, mural walls, and photography galleries.',
+      tag: 'Expo & Art',
     },
     {
-      title: 'Jam',
+      title: 'Celebrate',
       color: 'purple',
-      icon: GiCrossedSwords,
-      badge: GiHourglass,
-      text: '48-hour game jams where builders and artists team up. No sleep, just a shippable prototype by Sunday night.',
-      tag: '48 hours',
+      icon: LuMusic,
+      badge: LuAward,
+      text: 'Open-air twilight concerts, synchronized drone light choreography, and closing awards celebrating every maker.',
+      tag: 'Night Show',
     },
   ],
 }
 
-// 3. WHY GAMESMITHS EXISTS
+// 3. ABOUT SECTION
 export const WHY = {
-  titleStart: 'Why Gamesmiths',
-  titleCircled: 'Exists',
+  titleStart: 'About',
+  titleCircled: 'LuminaFest',
   intro:
-    'You already spend hours in-game — or sketching between classes. We’re here to turn that time into something that counts: teammates, tournaments, shipped projects, and a portfolio that doesn’t disappear when the servers shut down.',
+    'More than a conference and brighter than a campus fair — LuminaFest brings engineers, visual artists, filmmakers, musicians, and curious minds under one roof for three days of workshops, live exhibitions, and unforgettable evening performances.',
   items: [
     {
-      title: 'We play together',
-      icon: GiThreeFriends,
-      text: 'Ranked squads, LAN nights, and inter-college tournaments — not solo queue suffering.',
+      title: 'We learn together',
+      icon: LuLightbulb,
+      text: 'Practical talks and interactive AMAs that skip buzzwords and dive straight into real craft and storytelling.',
     },
     {
       title: 'We build together',
-      icon: GiGearHammer,
-      text: 'Game dev workshops starting in Godot — light, free, and perfect for a first playable build before we ever touch Unity or Unreal.',
+      icon: LuRocket,
+      text: '24-hour civic innovation sprints, robotics sandboxes, and rapid design jams open to every background.',
     },
     {
-      title: 'We create together',
-      icon: GiPalette,
-      text: 'Digital drawing and illustration sessions — character art, concept sketches, and the visual side of everything we ship.',
+      title: 'We celebrate together',
+      icon: LuUsers,
+      text: 'Sunset amphitheater sets, short film premieres, gallery walks, and a community that keeps creating year-round.',
     },
   ],
   quote: {
-    icon: GiConsoleController,
-    text: '‘Git gud’ is basically our mission statement.',
-    cite: 'probably a senior, probably right now',
+    icon: LuStar,
+    text: 'Come for one talk — stay for the midnight light show and leave with three collaborators.',
+    cite: 'Festival Producer · LuminaFest 2026',
   },
 }
 
-// 4. TOURNAMENTS & LEAGUES (the game genres live in games.js)
+// 4. EVENT ZONES SELECTOR
 export const TOURNAMENTS = {
-  kicker: 'Pillar 01 — Play',
-  title: 'Tournaments & Leagues',
-  note: 'Choose your poison',
+  kicker: 'Zone 01 — Explore',
+  title: 'Festival Zones & Experiences',
+  note: 'Pick a zone',
   intro:
-    'From casual weekend brackets to full inter-college showdowns — organized, ranked, and worth screenshotting.',
-  // The genre picker, styled like a game's character-select screen
+    'Fifteen curated zones running across the Main Auditorium, Arts Pavilion, and Open Amphitheater. Click any zone tile to inspect what awaits inside.',
   select: {
-    title: 'Select your genre',
-    player: 'P1',
+    title: 'Select an event zone',
+    player: 'Z1',
     pause: 'Pause',
     play: 'Play',
-    what: 'the genre animation', // read out after Pause/Play by screen readers
+    what: 'the zone showcase animation',
   },
   format: {
-    title: 'The Format',
-    icon: GiTrophyCup,
-    // Read as one sentence: "Intra-college league → inter-college bracket → campus finals…"
-    stages: ['Intra-college league', 'inter-college bracket', 'campus finals with an actual prize pool.'],
+    title: 'Festival Flow',
+    icon: LuAward,
+    stages: ['Morning keynotes & hands-on labs', 'Afternoon gallery & pitch showcases', 'Evening light show & live music finale.'],
   },
 }
 
-// 5. THE GAME DEV TRACK
+// 5. INNOVATION & LABS TRACK
 export const GAME_DEV_TRACK = {
   id: 'build',
   color: 'blue',
-  kicker: 'Pillar 02 — Build',
-  title: 'The Game Dev Track',
+  kicker: 'Track 02 — Innovation Labs',
+  title: 'Build & Prototype Live',
   intro:
-    'You don’t need experience. You need curiosity — we start in Godot, light and free, before anyone touches Unity or Unreal.',
+    'Walk into a lab with an idea and walk out with a working prototype. Mentors, hardware kits, and studio spaces are open all three days.',
   steps: [
     {
-      title: 'Foundations',
-      icon: GiCube,
-      text: 'Engine basics in Godot, version control with Git, and your first moving sprite.',
+      title: 'Ideate',
+      icon: LuLightbulb,
+      text: 'Kickoff design-thinking prompts, team matching boards, and rapid problem-framing with mentors.',
     },
     {
-      title: 'Systems',
-      icon: GiGears,
-      text: 'Combat, physics, UI, and the age-old struggle of getting your character to not clip through walls.',
+      title: 'Prototype',
+      icon: LuLayers,
+      text: 'Hands-on booths with AI tools, interactive projection sensors, web graphics, and live hardware rigs.',
     },
     {
-      title: 'Ship It',
-      icon: GiRocketFlight,
-      text: 'Team up for a 48-hour game jam and walk away with an actual playable build — bugs included.',
+      title: 'Showcase',
+      icon: LuRocket,
+      text: 'Present your finished build on the Innovation Pavilion floor to judges, guests, and live visitors.',
     },
   ],
   quote: {
-    icon: GiAnvilImpact,
-    text: 'Every engine crash is just the game teaching you patience.',
+    icon: LuZap,
+    text: 'A working three-minute demo teaches more than thirty slides ever could.',
   },
 }
 
-// 5b. DEV LAB: the fake editor under the game dev track
+// 5b. LIVE STAGE AUTOMATION LAB
 export const DEV_LAB = {
   id: 'dev-lab',
-  kicker: 'Inside the engine',
-  title: 'What a Build Night Looks Like',
-  intro: 'Real GDScript, real bugs, real progress. Roughly what’s on screen the week of a jam.',
-  project: 'jam_game (Godot)',
-  file: 'player.gd',
-  code: `extends CharacterBody2D
+  kicker: 'Behind the stage',
+  title: 'Live Stage & Lighting Console',
+  intro: 'How our production crew synchronizes audio spectrums, projection cues, and drone patterns in real time.',
+  project: 'luminafest-stage-ctrl',
+  file: 'stage_cues.js',
+  code: `// Synchronized Mainstage Light & Drone Cue Script
+export function triggerOpeningCue(stage, clock) {
+  const bpm = 124
+  const pulse = Math.sin((clock * bpm) / 60 * Math.PI)
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -420.0
+  stage.setSpotlights({
+    cyanBeam: 0.65 + pulse * 0.35,
+    violetWash: 0.85,
+  })
 
-var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
-
-func _physics_process(delta):
-\tif not is_on_floor():
-\t\tvelocity.y += gravity * delta
-
-\tif Input.is_action_just_pressed("jump") and is_on_floor():
-\t\tvelocity.y = JUMP_VELOCITY
-
-\tvar direction = Input.get_axis("move_left", "move_right")
-\tvelocity.x = direction * SPEED
-
-\tmove_and_slide() # please don't clip through the wall`,
+  if (clock > 8.0) {
+    stage.launchDroneFormation('STARBURST_ARCH')
+  }
+  return stage.status() // synced at 60Hz
+}`,
   console: [
-    { tone: 'info', text: 'Running scene: level_01.tscn' },
-    { tone: 'info', text: 'Player spawned at (64, 320)' },
-    { tone: 'warn', text: 'WARNING: player clipped through wall. Again.' },
-    { tone: 'ok', text: 'Fixed. It was the collision layer. It is always the collision layer.' },
+    { tone: 'info', text: 'Booting Mainstage DMX & Projection Controller…' },
+    { tone: 'info', text: 'Syncing 48 sky-drone beacons at 60 Hz' },
+    { tone: 'warn', text: 'CHECK: Sunset amphitheater audio latency 4.2ms' },
+    { tone: 'ok', text: 'Ready: All 4 stage zones locked for Opening Night.' },
   ],
-  logTitle: 'git log --oneline',
+  logTitle: 'production cue-log --latest',
   commits: [
-    { hash: 'e0a41fb', msg: 'release: jam build v1.0' },
-    { hash: '5d2c6e9', msg: 'fix: boss fight was unbeatable' },
-    { hash: '18f7b03', msg: 'feat: boss fight' },
-    { hash: 'c91e2aa', msg: 'art: new sprite sheet from the art team' },
-    { hash: '7be0d44', msg: 'fix: player no longer clips through walls (mostly)' },
-    { hash: 'a3f9c21', msg: 'feat: player can jump' },
+    { hash: 'f91a20c', msg: 'cue: finale fireworks & drone arch synced' },
+    { hash: '8c4d11b', msg: 'audio: calibrated amphitheater surround array' },
+    { hash: '3e7b90a', msg: 'visuals: loaded 4K generative mural shaders' },
+    { hash: '2a1f44e', msg: 'stage: keynote timer & live Q&A bridge online' },
+    { hash: '1b8c32d', msg: 'expo: interactive light pavilion sensors verified' },
+    { hash: '0a4e19f', msg: 'init: LuminaFest 2026 production rig booted' },
   ],
 }
 
-// 6. THE DIGITAL ARTS TRACK
+// 6. ARTS & EXHIBITION TRACK
 export const DIGITAL_ARTS_TRACK = {
   id: 'create',
   color: 'gold',
-  kicker: 'Pillar 03 — Create',
-  title: 'The Digital Arts Track',
-  intro: 'No fine-arts degree required. Bring a tablet, a mouse, or just patience — we’ll teach the rest.',
+  kicker: 'Track 03 — Visual Arts & Media',
+  title: 'Exhibit & Visual Storytelling',
+  intro: 'From large-scale live murals to indie short films and documentary photography, the Arts Pavilion is alive from morning till midnight.',
   steps: [
     {
-      title: 'Foundations',
-      icon: GiPencilRuler,
-      text: 'Digital drawing basics — anatomy, perspective, and getting comfortable in Krita or Procreate.',
+      title: 'Sketch & Concept',
+      icon: LuBrush,
+      text: 'Watch illustrators and concept artists transform blank canvases into towering stage murals live.',
     },
     {
-      title: 'Style & Character',
-      icon: GiDramaMasks,
-      text: 'Concept art, character design, and building a visual style that’s actually yours.',
+      title: 'Film & Photo',
+      icon: LuFilm,
+      text: 'Curated gallery walls and hourly micro-cinema screenings spotlighting emerging student directors.',
     },
     {
-      title: 'Ship It',
-      icon: GiPaintBucket,
-      text: 'Illustrate real assets for a jam team, an event poster, or the club’s next drop.',
+      title: 'Interactive Light',
+      icon: LuSparkles,
+      text: 'Step inside responsive projection tunnels and sound-reactive visual installations.',
     },
   ],
   quote: {
-    icon: GiPaintBrush,
-    text: 'Redoing the same sketch five times isn’t failure. It’s called ‘iteration.’',
+    icon: LuPalette,
+    text: 'Every brushstroke, frame, and beam of light tells a story worth sharing.',
   },
 }
 
-// 6b. SKETCH TO SHIP: the pinned, scroll-driven drawing
+// 6b. LIVE ILLUSTRATION STUDIO
 export const ART_PROCESS = {
   id: 'art-process',
-  kicker: 'Sketch to ship',
-  title: 'How a Character Gets Made',
-  intro: 'Every character our artists hand to a jam team goes through the same five stages. Scroll and watch one happen.',
-  file: 'forge_apprentice.kra',
+  kicker: 'Live Studio Demo',
+  title: 'From Blank Canvas to Festival Poster',
+  intro: 'Scroll down to watch how our visual design team builds a LuminaFest centerpiece artwork layer by layer.',
+  file: 'festival_mascot_keyart.studio',
   stages: [
-    { title: 'Rough sketch', text: 'Loose shapes, wrong proportions, zero commitment. That’s the point.' },
-    { title: 'Line art', text: 'Keep the lines that work, ink them, and pretend the other forty never happened.' },
-    { title: 'Flat colours', text: 'Base colours on their own layers, so changing your mind later doesn’t hurt.' },
-    { title: 'Shading', text: 'Light from one side, shadow on the other. Suddenly it has weight.' },
-    { title: 'Final', text: 'Highlights, a little glow, and it’s ready for a jam game, an event poster, or the club’s next drop.' },
+    { title: 'Rough sketch', text: 'Loose gesture lines and bold silhouettes to lock the posture and energy.' },
+    { title: 'Clean linework', text: 'Crisp ink contours that define every fold, accessory, and expression.' },
+    { title: 'Base palette', text: 'Cool slate blues, electric crimson, and solar amber laid on clean layers.' },
+    { title: 'Lighting & depth', text: 'Dramatic stage rim light and soft ambient shadows bring depth.' },
+    { title: 'Final showcase', text: 'Luminous highlights and atmospheric sparks ready for mainstage banners.' },
   ],
 }
 
-// 6c. THE GALLERY: what the Create track makes
+// 6c. EXHIBITION CATEGORIES
 export const ART_STYLES = {
   id: 'art-styles',
-  kicker: 'Create · the gallery',
-  title: 'What Our Artists Make',
-  intro: 'Everything we ship needs art. This is where the Create track ends up.',
+  kicker: 'Pavilion Highlights',
+  title: 'Inside the Creative Expo',
+  intro: 'Six flagship creative showcases featured on the pavilion floor — visit our full Gallery page for photos and live videos.',
   styles: [
-    { art: 'character', color: 'red', title: 'Character design', text: 'Heroes, villains, and the shopkeeper everyone remembers.' },
-    { art: 'concept', color: 'blue', title: 'Concept art', text: 'Quick paintings that decide how a level feels before anyone builds it.' },
-    { art: 'pixel', color: 'green', title: 'Pixel art & sprites', text: 'Characters and tiles for jam games, one deliberate pixel at a time.' },
-    { art: 'poster', color: 'gold', title: 'Posters & event art', text: 'Tournament posters, stickers, and the look of every club drop.' },
-    { art: 'ui', color: 'purple', title: 'UI & icons', text: 'Health bars, buttons and menus that players actually understand.' },
-    { art: 'palette', color: 'red', title: 'Style studies', text: 'Study the greats, break the rules, and find a style that’s actually yours.' },
+    { art: 'character', color: 'red', title: 'Character & Mural Art', text: 'Large-format illustrations and character concept boards painted live.' },
+    { art: 'concept', color: 'blue', title: 'Scenic Environments', text: 'Atmospheric stage backdrops and twilight architectural paintings.' },
+    { art: 'pixel', color: 'green', title: 'Generative Grid Art', text: 'Crisp mosaic installations and LED matrix animations.' },
+    { art: 'poster', color: 'gold', title: 'Event Posters & Print', text: 'Screen-printed festival posters, passes, and collector badges.' },
+    { art: 'ui', color: 'purple', title: 'Interactive Interfaces', text: 'Tactile festival companion displays and stage telemetry boards.' },
+    { art: 'palette', color: 'red', title: 'Color & Light Studies', text: 'Vibrant palette experiments exploring stage lighting harmonies.' },
   ],
-  toolsTitle: 'The toolbox',
-  tools: ['Krita', 'Procreate', 'Any tablet', 'Even a mouse', 'Layers', 'Ctrl+Z', 'Reference boards', 'Patience'],
+  toolsTitle: 'Featured mediums',
+  tools: ['Photography', 'Short Film', 'Projection Mapping', 'Acrylic Murals', 'Typography', 'Sound Design', '3D Motion', 'Live Sketch'],
 }
 
-// 7. HOUSE RULES
+// 7. FESTIVAL GUIDELINES (NO GAMING MEMES)
 export const HOUSE_RULES = {
-  kicker: 'House Rules',
-  // The club meme, pinned between the death screen and the rules
-  meme: {
-    file: 'memes/two-libraries.webp',
-    title: 'The Two Libraries',
-    alt: 'Two-panel meme. Left, “Your assignment portal”: a tired student stares at a laptop showing “Submission closed 3 minutes ago. Last visited: mid-semester, in a panic.” Right, “Your game library”: the same student in sunglasses, surrounded by energy drinks, with “247 hours logged. Achievement unlocked: Dedication. Last visited: 40 minutes ago.” Caption: “Gamesmiths won’t fix your attendance. It’ll just make the rest of it worth logging in for.”',
-  },
+  kicker: 'Festival Etiquette',
   callout: {
-    headline: 'YOU DIED',
-    aside: '(of boredom, in a club that never posts events.)',
-    respawn: 'Respawn point: Gamesmiths.',
+    headline: 'SHOWTIME',
+    aside: '(no dull panels, no velvet ropes, zero gatekeeping.)',
+    respawn: 'Your pass unlocks every hall.',
   },
   rules: [
     {
-      icon: GiDiceTwentyFacesOne,
+      icon: LuSparkles,
       note: 'yellow',
-      text: 'Your DBMS attendance: Critical Miss. Your attendance here: guaranteed XP.',
+      text: 'Bring curiosity first. Every workshop starts from zero and welcomes newcomers across all fields.',
     },
     {
-      icon: GiTombstone,
+      icon: LuHeart,
       note: 'pink',
-      text: 'Rage-quitting a match is allowed. Rage-quitting the club is not — we don’t do permadeath.',
+      text: 'Celebrate fellow creators. Applaud bold experiments, ask questions, and trade feedback kindly.',
     },
     {
-      icon: GiCampfire,
+      icon: LuCamera,
       note: 'blue',
-      text: 'We revive teammates. We do not revive your GPA. That’s between you and the bonfire.',
+      text: 'Capture and share moments — tag exhibitors and speakers so their work travels further.',
     },
     {
-      icon: GiHammerDrop,
+      icon: LuGlobe,
       note: 'green',
-      text: 'No smurfing in intra-college matches — we will find you, and we will nerf you.',
+      text: 'Keep venues clean, inclusive, and energized through the midnight finale set.',
     },
   ],
 }
 
-// 8. ROADMAP. The events themselves live in events.js.
+// 8. EVENTS & ROADMAP
 export const ROADMAP = {
-  kicker: 'The season ahead',
-  title: 'Roadmap',
-  intro: 'Exact dates get pinned in Discord as the semester takes shape.',
-  youAreHere: 'You are here.',
-  slogan: ['Same servers.', 'Bigger stories.'],
-  fromThis: 'From this…',
-  toThis: '…to this.',
-  touchGrass: ['Touch grass', '(someday)'],
+  kicker: '3-Day Event Schedule',
+  title: 'Events & Festival Roadmap',
+  intro: 'Every session, workshop, exhibition, and evening concert across November 14–16, 2026.',
+  youAreHere: 'Kickoff Event!',
+  slogan: ['Bold ideas.', 'Brighter nights.'],
+  fromThis: 'Morning ideas…',
+  toThis: '…nighttime magic.',
+  touchGrass: ['See you under', 'the stage lights'],
 }
 
-// 9. THE GUILD: the crews that run the club
+// 9. CREW & ORGANIZERS
 export const GUILD = {
-  kicker: 'The guild',
-  title: 'Who Keeps the Forge Running',
-  intro: 'Every tournament, workshop and poster comes from one of these four crews.',
+  kicker: 'Behind the Festival',
+  title: 'Meet the Organizing Crew',
+  intro: 'Four dedicated volunteer teams working together to make every talk, workshop, gallery wall, and concert seamless.',
   roles: [
     {
-      title: 'Event Leads',
-      icon: GiLaurelsTrophy,
+      title: 'Stage & Program Leads',
+      icon: LuMic,
       color: 'red',
-      text: 'Run tournaments and LAN nights. Herd competitive chaos into a bracket.',
+      text: 'Curate keynote speakers, host fireside Q&As, and keep every stage schedule running on the dot.',
     },
     {
-      title: 'Dev Leads',
-      icon: GiGearHammer,
+      title: 'Innovation Lab Leads',
+      icon: LuCpu,
       color: 'blue',
-      text: 'Guide Godot workshops and jam teams. Debugging other people’s code builds character.',
+      text: 'Set up hardware booths, mentor 24-hour sprint teams, and run hands-on technical workshops.',
     },
     {
-      title: 'Art Leads',
-      icon: GiPalette,
+      title: 'Art & Media Leads',
+      icon: LuPalette,
       color: 'gold',
-      text: 'Run illustration sessions, design posters, and keep the club’s visual identity sharp.',
+      text: 'Design the exhibition pavilion, direct event photography/videos, and curate visual installations.',
     },
     {
-      title: 'Community Leads',
-      icon: GiMegaphone,
+      title: 'Community & Hospitality',
+      icon: LuUsers,
       color: 'purple',
-      text: 'Discord, socials, sign-ups. The people who actually reply to your DMs.',
+      text: 'Welcome guests, coordinate passes, manage inquiries, and keep the coffee & snacks flowing.',
     },
   ],
 }
 
 // 10. FINALE
 export const FINALE = {
-  kicker: 'That’s the tour',
+  kicker: 'Join Us Live · Nov 14–16',
   pillars: [
-    { text: 'Play.', color: 'red' },
-    { text: 'Build.', color: 'blue' },
-    { text: 'Create.', color: 'gold' },
+    { text: 'Create.', color: 'red' },
+    { text: 'Connect.', color: 'blue' },
+    { text: 'Celebrate.', color: 'gold' },
   ],
-  tagline: 'May your ping be low, your loot legendary, and your assignments merely tragic.',
-  sticky: ['Good games.', 'Better people.'],
+  tagline: 'Three days of ideas, live demonstrations, open-air art, and music that stays with you long after the lights dim.',
+  sticky: ['Bold ideas.', 'Brighter people.'],
 }
 
 // 11. FOOTER
 export const FOOTER = {
-  disclaimer: 'Game titles are trademarks of their respective owners. We just really like playing them.',
+  disclaimer: 'All event photographs, stage loops, and creative showcases are original productions for LuminaFest 2026.',
 }
-

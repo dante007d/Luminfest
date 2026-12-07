@@ -1,3 +1,4 @@
+import { LuArrowRight, LuImages } from 'react-icons/lu'
 import VelocityMarquee from '../components/anim/VelocityMarquee.jsx'
 import { DoodleSparkle } from '../components/Doodles.jsx'
 import MiniArt from '../components/MiniArt.jsx'
@@ -11,7 +12,13 @@ import { cn } from '../lib/cn.js'
 
 const TILTS = [-1.4, 1, -0.6, 1.3, -1, 0.7]
 
-export default function ArtStyles() {
+export default function ArtStyles({ onNavigate }) {
+  const go = (event, href) => {
+    if (!onNavigate) return
+    event.preventDefault()
+    onNavigate(href)
+  }
+
   return (
     <Section id={ART_STYLES.id} tone="cream" tear="b">
       <Reveal>
@@ -50,8 +57,16 @@ export default function ArtStyles() {
         ))}
       </ul>
 
+      <div className="mt-12 flex justify-center">
+        <a href="#/gallery" onClick={(e) => go(e, '#/gallery')} className="btn btn-red">
+          <LuImages aria-hidden="true" className="size-4" />
+          Open Full Photo &amp; Video Gallery
+          <LuArrowRight aria-hidden="true" className="size-4" />
+        </a>
+      </div>
+
       {/* the toolbox, on a strip of tape that runs with your scroll */}
-      <div className="mt-20">
+      <div className="mt-16">
         <p className="kicker text-center text-red-bright">{ART_STYLES.toolsTitle}</p>
         <p className="sr-only">{ART_STYLES.tools.join(', ')}</p>
         <div className="relative mx-[calc(50%-50vw)] mt-5 -rotate-2 bg-ink py-4 shadow-paper">

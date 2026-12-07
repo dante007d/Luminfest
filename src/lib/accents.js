@@ -1,7 +1,5 @@
 /*
- * The accent colours used for the pillars, events and games.
- * `text` works on paper, `textOnDark` on the dark wall, `bg` + `on` is a
- * filled shape with its readable foreground, `btn` is a button variant.
+ * The accent colours used across LuminaFest pillars, events and showcases.
  */
 export const ACCENTS = {
   red: {
@@ -10,7 +8,7 @@ export const ACCENTS = {
     bg: 'bg-red-bright',
     on: 'text-cream',
     btn: 'btn-red',
-    hex: '#b23a2a',
+    hex: '#be123c',
   },
   blue: {
     text: 'text-blue',
@@ -18,7 +16,7 @@ export const ACCENTS = {
     bg: 'bg-blue',
     on: 'text-cream',
     btn: 'btn-blue',
-    hex: '#2b52c4',
+    hex: '#0369a1',
   },
   gold: {
     text: 'text-gold-deep',
@@ -26,7 +24,7 @@ export const ACCENTS = {
     bg: 'bg-gold',
     on: 'text-ink',
     btn: 'btn-gold',
-    hex: '#e3a33b',
+    hex: '#f59e0b',
   },
   purple: {
     text: 'text-purple',
@@ -34,7 +32,7 @@ export const ACCENTS = {
     bg: 'bg-purple',
     on: 'text-cream',
     btn: 'btn-purple',
-    hex: '#6437c8',
+    hex: '#6d28d9',
   },
   green: {
     text: 'text-green',
@@ -42,7 +40,7 @@ export const ACCENTS = {
     bg: 'bg-green',
     on: 'text-cream',
     btn: 'btn-green',
-    hex: '#23703f',
+    hex: '#047857',
   },
 }
 

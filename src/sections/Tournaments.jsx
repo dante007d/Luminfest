@@ -4,59 +4,45 @@ import GenreSelect from '../components/GenreSelect.jsx'
 import Reveal from '../components/Reveal.jsx'
 import Section from '../components/Section.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
-import Sticker from '../components/Sticker.jsx'
 import { TOURNAMENTS } from '../content/copy.js'
-import { GAME_GENRES } from '../content/games.js'
+import { EVENT_ZONES } from '../content/games.js'
 
 export default function Tournaments() {
+  const { title, icon: Icon, stages } = TOURNAMENTS.format
   return (
-    <Section id="play" tone="dark">
+    <Section id="play" tone="cream">
       <Reveal>
         <SectionHeading
           kicker={TOURNAMENTS.kicker}
           title={<SlideInWords text={TOURNAMENTS.title} />}
-          note={TOURNAMENTS.note}
+          note="15 Interactive Zones"
           intro={TOURNAMENTS.intro}
           wide
         />
       </Reveal>
 
       <Reveal delay={100} className="mt-10">
-        <GenreSelect genres={GAME_GENRES} labels={TOURNAMENTS.select} />
+        <GenreSelect genres={EVENT_ZONES} labels={TOURNAMENTS.select} />
       </Reveal>
 
-      <Reveal delay={150} className="mt-10">
-        <FormatTicket />
+      <Reveal delay={140} className="mt-10">
+        <div className="mx-auto flex max-w-4xl flex-col items-start gap-5 rounded-2xl border border-ink/10 bg-paper-light p-6 shadow-sm sm:flex-row sm:items-center sm:px-8">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-red-bright text-cream">
+            <Icon aria-hidden="true" className="size-6" />
+          </span>
+          <div>
+            <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-red-bright">{title}</h3>
+            <p className="mt-1 font-sans text-lg font-bold text-ink">
+              {stages.map((stage, i) => (
+                <Fragment key={stage}>
+                  {i > 0 && <span aria-hidden="true" className="mx-2 text-blue">→</span>}
+                  {stage}
+                </Fragment>
+              ))}
+            </p>
+          </div>
+        </div>
       </Reveal>
     </Section>
-  )
-}
-
-/** "The Format" as a red tournament ticket with punched notches. */
-function FormatTicket() {
-  const { title, icon, stages } = TOURNAMENTS.format
-  return (
-    <div className="paper-shadow mx-auto max-w-3xl -rotate-1">
-      <div className="relative flex flex-col items-start gap-5 bg-red-bright px-8 py-7 text-cream [mask:radial-gradient(circle_at_0_50%,transparent_14px,#000_15px)_left/51%_100%_no-repeat,radial-gradient(circle_at_100%_50%,transparent_14px,#000_15px)_right/51%_100%_no-repeat] sm:flex-row sm:items-center sm:gap-7 sm:px-12">
-        <Sticker icon={icon} color="gold" size="md" tilt={-8} />
-        <div className="border-cream/40 sm:border-l-2 sm:border-dashed sm:pl-7">
-          <h3 className="font-marker text-3xl leading-none">{title}</h3>
-          <p className="mt-2 font-ui text-xl font-semibold leading-snug tracking-wide sm:text-2xl">
-            {stages.map((stage, i) => (
-              <Fragment key={stage}>
-                {i > 0 && (
-                  <>
-                    {' '}
-                    <span aria-hidden="true">→</span>
-                    <span className="sr-only">then</span>{' '}
-                  </>
-                )}
-                {stage}
-              </Fragment>
-            ))}
-          </p>
-        </div>
-      </div>
-    </div>
   )
 }

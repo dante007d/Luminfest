@@ -2,10 +2,9 @@ import PaperCard from '../components/PaperCard.jsx'
 import Reveal from '../components/Reveal.jsx'
 import Section from '../components/Section.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
-import Sticker from '../components/Sticker.jsx'
-import { GUILD } from '../content/copy.js'
-
-const TILTS = [1.4, -1.2, 1, -1.6]
+import { GUILD, HOUSE_RULES } from '../content/copy.js'
+import { accent } from '../lib/accents.js'
+import { cn } from '../lib/cn.js'
 
 export default function Guild() {
   return (
@@ -14,30 +13,48 @@ export default function Guild() {
         <SectionHeading kicker={GUILD.kicker} title={GUILD.title} intro={GUILD.intro} align="center" />
       </Reveal>
 
-      {/* The cards deal out like a hand of trading cards. */}
-      <ul className="stagger mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-        {GUILD.roles.map((role, i) => (
-          <Reveal
-            as="li"
-            key={role.title}
-            delay={(i % 4) * 130}
-            spring
-            from={{ y: '90px', r: `${(i - 1.5) * 12}deg`, s: 0.85 }}
-          >
-            <PaperCard
-              surface="paper"
-              tilt={TILTS[i % TILTS.length]}
-              className="group h-full"
-              innerClassName="h-full pt-9"
-              extra={<span aria-hidden="true" className="tape -top-3 left-1/2 -translate-x-1/2 rotate-2" />}
-            >
-              <Sticker icon={role.icon} color={role.color} size="md" tilt={i % 2 ? 6 : -6} />
-              <h3 className="mt-5 font-ui text-2xl font-bold uppercase tracking-wide text-ink">{role.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted">{role.text}</p>
-            </PaperCard>
-          </Reveal>
-        ))}
+      <ul className="stagger mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {GUILD.roles.map((role, i) => {
+          const Icon = role.icon
+          const a = accent(role.color)
+          return (
+            <Reveal as="li" key={role.title} delay={i * 90}>
+              <PaperCard surface="dark" className="h-full" innerClassName="flex h-full flex-col">
+                <span className={cn('flex size-12 items-center justify-center rounded-xl text-2xl', a.bg, a.on)}>
+                  <Icon aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 font-sans text-lg font-bold text-cream">{role.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-cream">{role.text}</p>
+              </PaperCard>
+            </Reveal>
+          )
+        })}
       </ul>
+
+      {/* Clean Festival Guidelines Bento Bar */}
+      <Reveal delay={160} className="mt-14">
+        <div className="rounded-2xl border border-white/10 bg-dark-panel/80 p-6 sm:p-8">
+          <p className="font-mono text-xs font-bold uppercase tracking-widest text-blue-light">
+            {HOUSE_RULES.kicker}
+          </p>
+          <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {HOUSE_RULES.rules.map((rule, i) => {
+              const Icon = rule.icon
+              return (
+                <li key={rule.text} className="flex items-start gap-3 text-sm text-muted-cream">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-blue-light">
+                    <Icon aria-hidden="true" className="size-4" />
+                  </span>
+                  <div>
+                    <p className="font-mono text-xs font-bold uppercase text-cream">Rule 0{i + 1}</p>
+                    <p className="mt-1 leading-relaxed">{rule.text}</p>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </Reveal>
     </Section>
   )
 }

@@ -1,7 +1,7 @@
 import { useInView } from 'motion/react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { LuPause, LuPlay } from 'react-icons/lu'
-import { GENRE_STATS } from '../content/games.js'
+import { ZONE_STATS } from '../content/games.js'
 import { cn } from '../lib/cn.js'
 import { useHydrated } from '../lib/useHydrated.js'
 import { usePauseOffscreen } from '../lib/usePauseOffscreen.js'
@@ -206,7 +206,7 @@ function Preview({ genre, index, total }) {
       <div className="col-span-2">
         <p className="gs-in min-h-[2lh] text-[0.95rem] leading-snug text-muted-cream [--d:100ms]">{genre.blurb}</p>
         <dl className="mt-3 grid gap-1.5">
-          {GENRE_STATS.map((stat, k) => (
+          {ZONE_STATS.map((stat, k) => (
             <div key={stat} className="flex items-center gap-3">
               <dt className="w-[4.5rem] font-ui text-xs font-bold uppercase tracking-widest text-muted-cream">{stat}</dt>
               <dd className="flex gap-1">

@@ -1,24 +1,17 @@
 import { cn } from '../lib/cn.js'
 
 const SURFACES = {
-  paper: 'bg-paper-light text-ink',
-  cream: 'bg-cream text-ink',
-  dark: 'bg-dark-panel text-cream',
+  paper: 'border border-ink/10 bg-paper-light text-ink shadow-sm',
+  cream: 'border border-ink/10 bg-cream text-ink shadow-sm',
+  dark: 'border border-white/10 bg-dark-panel/90 text-cream backdrop-blur-md shadow-xl',
 }
 
 /**
- * A card torn out of a sketchbook. Masks clip shadows, so the shadow lives
- * on the outer wrapper and the torn paper on the inner one. `extra` renders
- * outside the torn area (stickers, tape) so it can overhang the edges.
- * Untorn cards (torn={false}) have plain rounded corners and a cheaper
- * box-shadow.
+ * Clean architectural bento card with subtle lift on hover.
  */
 export default function PaperCard({
   as: Tag = 'div',
   surface = 'paper',
-  tilt = 0,
-  torn = true,
-  extra,
   className,
   style,
   innerClassName,
@@ -26,15 +19,8 @@ export default function PaperCard({
   ...rest
 }) {
   return (
-    <Tag
-      style={{ ...style, '--tilt': `${tilt}deg` }}
-      className={cn('tilt relative', torn ? 'paper-shadow' : 'paper-shadow-box rounded-xl', className)}
-      {...rest}
-    >
-      <div className={cn('h-full p-6 sm:p-7', torn ? 'torn' : 'rounded-xl', SURFACES[surface], innerClassName)}>
-        {children}
-      </div>
-      {extra}
+    <Tag style={style} className={cn('tilt relative rounded-2xl', className)} {...rest}>
+      <div className={cn('h-full rounded-2xl p-6 sm:p-7', SURFACES[surface], innerClassName)}>{children}</div>
     </Tag>
   )
 }

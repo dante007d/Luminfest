@@ -1,43 +1,35 @@
 import { cn } from '../lib/cn.js'
 
-/** The sword that stands in for the "I" in GAMESMITHS. */
-function Sword({ className }) {
+function PrismIcon({ className }) {
   return (
-    <svg viewBox="0 0 20 70" aria-hidden="true" focusable="false" className={className} fill="currentColor">
-      <circle cx="10" cy="4.5" r="3.5" />
-      <rect x="8.2" y="7.5" width="3.6" height="10" rx="1.2" />
-      <rect x="1" y="17" width="18" height="3.6" rx="1.8" />
-      <path d="M7.4 21h5.2v39.5L10 69l-2.6-8.5Z" />
+    <svg viewBox="0 0 36 36" aria-hidden="true" focusable="false" className={className} fill="none">
+      <polygon points="18,2 34,18 18,34 2,18" fill="currentColor" opacity="0.2" />
+      <polygon points="18,5 23,14 31,18 23,22 18,31 13,22 5,18 13,14" fill="currentColor" />
     </svg>
   )
 }
 
-/**
- * Text wordmark echoing the club logo: GAMESM(sword)THS in a forged serif,
- * with the club line underneath. Screen readers just hear the name.
- */
-export default function Wordmark({ subtitle = 'BEC Digital Arts Club', className, size = 'md' }) {
+export default function Wordmark({ subtitle = 'Nov 14–16 · Summit', className, size = 'md' }) {
   const big = size === 'lg'
   return (
-    <span className={cn('inline-flex flex-col items-center leading-none', className)}>
-      <span className="sr-only">Gamesmiths</span>
+    <span className={cn('inline-flex items-center gap-2 leading-none', className)}>
+      <span className="sr-only">LuminaFest</span>
       <span
         aria-hidden="true"
         className={cn(
-          'flex items-end font-serif font-black uppercase tracking-[0.04em]',
-          big ? 'text-5xl sm:text-6xl' : 'text-[1.35rem]',
+          'flex items-center font-sans font-black tracking-tight',
+          big ? 'text-4xl sm:text-5xl' : 'text-lg sm:text-xl',
         )}
       >
-        GAMESM
-        <Sword className={cn('mx-[0.02em] w-[0.34em]', big ? 'mb-[-0.18em] h-[1.3em]' : 'mb-[-0.16em] h-[1.28em]')} />
-        THS
+        LUMINA
+        <PrismIcon className={cn('mx-1 text-blue-light', big ? 'size-8' : 'size-4')} />
+        FEST
       </span>
       {subtitle && (
         <span
           aria-hidden="true"
           className={cn(
-            'font-ui font-semibold uppercase tracking-[0.28em] opacity-80',
-            big ? 'mt-3 text-sm sm:text-base' : 'mt-1 text-[0.6rem]',
+            'hidden border-l border-current/25 pl-2 font-mono text-[0.65rem] font-semibold uppercase tracking-widest opacity-75 sm:inline',
           )}
         >
           {subtitle}

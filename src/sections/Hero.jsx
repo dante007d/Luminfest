@@ -1,25 +1,16 @@
-import { Fragment, useRef } from 'react'
+import { Fragment } from 'react'
+import { LuArrowRight, LuCalendar, LuImages, LuMail, LuSparkles } from 'react-icons/lu'
+import CountUp from '../components/anim/CountUp.jsx'
 import FlipWords from '../components/anim/FlipWords.jsx'
 import ScrambleText from '../components/anim/ScrambleText.jsx'
+import VelocityMarquee from '../components/anim/VelocityMarquee.jsx'
 import Container from '../components/Container.jsx'
-import { DoodleCrown, DoodleCursor, DoodlePlane, DoodleSparkle, DoodleStar } from '../components/Doodles.jsx'
-import HeroBoard from '../components/HeroBoard.jsx'
-import StatsStrip from '../components/StatsStrip.jsx'
-import StickyNote from '../components/StickyNote.jsx'
-import { HERO } from '../content/copy.js'
+import { HERO, MARQUEE, STATS } from '../content/copy.js'
 import { cn } from '../lib/cn.js'
 import { SectionContext } from '../lib/section.js'
-import { usePauseOffscreen } from '../lib/usePauseOffscreen.js'
 
-// The headline steps to the right, line by line, on desktop.
-const INDENTS = ['', 'lg:ps-[0.32em]', 'lg:ps-[0.64em]']
-
-// Per-letter tilt for the "slapped on" entrance (fixed, so SSR matches).
-const tiltFor = (i) => `${((i * 37) % 29) - 14}deg`
-
-export default function Hero() {
+export default function Hero({ onNavigate }) {
   let n = 0
-  // Words stay unbreakable; the spaces between them sit outside so they don't collapse.
   const letters = (text) =>
     text.split(' ').map((word, w, words) => (
       <Fragment key={`${word}-${w}`}>
@@ -27,7 +18,7 @@ export default function Hero() {
           {[...word].map((ch) => {
             const i = n++
             return (
-              <span key={i} className="pop-letter" style={{ '--d': `${i * 32}ms`, '--r': tiltFor(i) }}>
+              <span key={i} className="pop-letter" style={{ '--d': `${i * 22}ms` }}>
                 {ch}
               </span>
             )
@@ -37,92 +28,164 @@ export default function Hero() {
       </Fragment>
     ))
 
+  const go = (event, href) => {
+    if (!onNavigate) return
+    event.preventDefault()
+    onNavigate(href)
+  }
+
   return (
-    <SectionContext value={{ id: 'top', tone: 'cream' }}>
+    <SectionContext value={{ id: 'top', tone: 'dark' }}>
       <section
         id="top"
         aria-labelledby="top-title"
-        className="sheet sheet-flat-top tone-cream relative isolate overflow-x-clip pb-24 pt-10 text-muted sm:pt-12"
+        className="tone-dark bg-dark bg-grid-dark relative isolate overflow-x-clip pb-12 pt-10 text-muted-cream sm:pt-16"
       >
-        <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-8">
-          <div className="@container relative text-center lg:text-left">
-            <DoodlePlane className="intro-rise absolute -top-2 right-[4%] hidden h-12 w-14 rotate-6 text-ink [--d:900ms] sm:block" />
-            <DoodleSparkle className="intro-rise absolute right-[26%] top-[46%] hidden size-7 text-ink [--d:1100ms] lg:block" />
-
-            <p className="kicker text-red-bright">
-              <ScrambleText text={HERO.eyebrow} trigger="mount" delay={2100} duration={900} />
-            </p>
+        <Container className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.95fr]">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-light/30 bg-dark-panel/90 px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest text-blue-light">
+              <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-green-light" />
+              <ScrambleText text={HERO.eyebrow} trigger="mount" delay={1400} duration={700} />
+            </div>
 
             <h1
               id="top-title"
-              className="relative mt-5 font-marker text-[clamp(2.5rem,13cqw,5.25rem)] uppercase leading-[0.92] text-ink lg:origin-left lg:-rotate-[4deg]"
+              className="mt-6 font-sans text-[clamp(2.7rem,6vw,4.85rem)] font-black leading-[1.02] tracking-tight text-cream"
             >
               <span className="sr-only">
                 {HERO.headline.join(' ')} {HERO.headlineAccent}
               </span>
               <span aria-hidden="true">
-                {HERO.headline.map((line, i) => (
-                  <span key={line} className={cn('block', INDENTS[i])}>
+                {HERO.headline.map((line) => (
+                  <span key={line} className="block">
                     {letters(line)}
                   </span>
                 ))}
-                <span className="relative block text-[1.3em] leading-[0.9] text-red-bright lg:ps-[1.35em]">
+                <span className="block bg-gradient-to-r from-blue-light via-purple-light to-ember bg-clip-text text-transparent">
                   {letters(HERO.headlineAccent)}
-                  <DoodleCrown className="intro-rise absolute -left-[0.1em] top-[0.05em] hidden h-[0.5em] w-[0.66em] -rotate-12 text-ink [--d:1300ms] lg:block" />
-                  <DoodleStar className="intro-rise absolute -right-[0.05em] top-0 hidden size-[0.32em] text-ink [--d:1400ms] sm:block lg:left-[4.1em] lg:right-auto" />
                 </span>
               </span>
             </h1>
 
-            <p className="intro-rise mx-auto mt-8 max-w-md text-lg leading-snug text-ink [--d:900ms] lg:mx-0">
+            <p className="intro-rise mt-6 max-w-xl text-lg leading-relaxed text-muted-cream [--d:400ms]">
               <span className="sr-only">{HERO.srTagline}</span>
               <span aria-hidden="true">
                 {HERO.taglineStart}{' '}
-                <FlipWords words={HERO.flipWords} startDelay={2600} className="font-semibold text-red-bright" />
-                <span className="mt-1 block font-hand text-[1.75rem] leading-none text-red-bright">{HERO.taglineAccent}</span>
+                <FlipWords words={HERO.flipWords} startDelay={1800} className="font-bold text-blue-light" />{' '}
+                <span className="font-semibold text-cream">{HERO.taglineAccent}</span>
               </span>
             </p>
 
-            {/* No buttons: just a nudge to keep scrolling. */}
-            <ScrollHint />
+            {/* Primary redirecting buttons */}
+            <div className="intro-rise mt-8 flex flex-wrap items-center gap-3 [--d:550ms]">
+              <a href="#events" onClick={(e) => go(e, '#events')} className="btn btn-red">
+                <LuCalendar aria-hidden="true" className="size-4" />
+                View Event Schedule
+                <LuArrowRight aria-hidden="true" className="size-4" />
+              </a>
+              <a href="#/gallery" onClick={(e) => go(e, '#/gallery')} className="btn btn-blue">
+                <LuImages aria-hidden="true" className="size-4" />
+                Live Photo &amp; Video Gallery
+              </a>
+              <a href="#/contact" onClick={(e) => go(e, '#/contact')} className="btn btn-dark">
+                <LuMail aria-hidden="true" className="size-4" />
+                Register / Contact
+              </a>
+            </div>
+
+            {/* Key Festival Metrics */}
+            <ul className="intro-rise mt-10 grid grid-cols-2 gap-3 [--d:700ms] sm:grid-cols-4">
+              {STATS.map(({ value, label, icon: Icon }) => (
+                <li key={label} className="rounded-xl border border-white/10 bg-dark-panel/75 p-3.5">
+                  <Icon aria-hidden="true" className="size-5 text-blue-light" />
+                  <CountUp value={value} delay={1.6} className="mt-2 block font-sans text-2xl font-black text-cream" />
+                  <span className="mt-0.5 block text-xs leading-snug text-muted-cream">{label}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <HeroBoard className="intro-rise [--d:400ms]" />
+          {/* Right: Sleek Bento Media Mosaic */}
+          <div className="intro-rise grid gap-4 [--d:300ms]">
+            <a
+              href="#/gallery"
+              onClick={(e) => go(e, '#/gallery')}
+              className="group relative overflow-hidden rounded-2xl border border-white/15 bg-dark-panel shadow-2xl"
+            >
+              <video
+                src="gallery/stage-lights.mp4"
+                poster="gallery/mainstage-concert.webp"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4">
+                <div>
+                  <p className="font-mono text-[0.7rem] font-bold uppercase tracking-widest text-blue-light">
+                    ● Live Stage Loop
+                  </p>
+                  <p className="text-sm font-bold text-cream">Mainstage Light &amp; Sound Showcase</p>
+                </div>
+                <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-cream backdrop-blur-sm">
+                  Open Gallery →
+                </span>
+              </div>
+            </a>
+
+            <div className="grid grid-cols-2 gap-4">
+              <a
+                href="#events"
+                onClick={(e) => go(e, '#events')}
+                className="group relative overflow-hidden rounded-2xl border border-white/15 bg-dark-panel"
+              >
+                <img
+                  src="gallery/keynote-auditorium.webp"
+                  alt="Keynote auditorium stage"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="p-3">
+                  <p className="font-mono text-[0.68rem] font-bold uppercase tracking-wider text-purple-light">
+                    6 Flagship Events
+                  </p>
+                  <p className="text-sm font-bold text-cream">Nov 14–16 Schedule</p>
+                </div>
+              </a>
+
+              <a
+                href="#forge"
+                onClick={(e) => go(e, '#forge')}
+                className="group relative overflow-hidden rounded-2xl border border-white/15 bg-dark-panel"
+              >
+                <img
+                  src="gallery/sunset-amphitheater.webp"
+                  alt="Sunset open-air amphitheater"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="p-3">
+                  <p className="font-mono text-[0.68rem] font-bold uppercase tracking-wider text-gold-light">
+                    Interactive Feature
+                  </p>
+                  <p className="text-sm font-bold text-cream">Mint Your Stage Pass →</p>
+                </div>
+              </a>
+            </div>
+          </div>
         </Container>
 
-        <Container className="mt-14">
-          <StatsStrip countDelay={2.3} className="intro-rise [--d:700ms]">
-            <StickyNote
-              color="yellow"
-              tilt={8}
-              aria-hidden="true"
-              className="absolute -right-3 -top-12 hidden w-24 text-center text-base leading-tight lg:block"
-            >
-              {HERO.board.sticky[0]}
-              <br />
-              {HERO.board.sticky[1]}
-            </StickyNote>
-          </StatsStrip>
-        </Container>
+        {/* Bottom sleek ticker ribbon */}
+        <div className="mt-16 border-y border-white/10 bg-dark-panel/70 py-3.5">
+          <VelocityMarquee speed={2.2}>
+            {MARQUEE.pillars.concat(MARQUEE.tools).map((item, idx) => (
+              <span key={`${item}-${idx}`} className="flex items-center gap-6 pr-6 font-mono text-sm font-bold uppercase tracking-widest text-muted-cream">
+                {item}
+                <LuSparkles aria-hidden="true" className={cn('size-4', idx % 2 === 0 ? 'text-blue-light' : 'text-ember')} />
+              </span>
+            ))}
+          </VelocityMarquee>
+        </div>
       </section>
     </SectionContext>
-  )
-}
-
-function ScrollHint() {
-  const ref = useRef(null)
-  usePauseOffscreen(ref)
-  return (
-    <div
-      ref={ref}
-      aria-hidden="true"
-      className="intro-rise mt-10 flex items-center justify-center gap-3 text-ink [--d:1200ms] lg:justify-start"
-    >
-      <span className="flex h-11 w-7 justify-center rounded-full border-[2.5px] border-ink pt-2">
-        <span className="scroll-dot block size-1.5 rounded-full bg-red-bright" />
-      </span>
-      <span className="font-hand text-2xl">{HERO.scrollHint}</span>
-      <DoodleCursor className="hidden h-8 w-7 -rotate-12 lg:block" />
-    </div>
   )
 }

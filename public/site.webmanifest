@@ -1,12 +1,10 @@
 {
-  "name": "Gamesmiths · BEC Digital Arts Club",
-  "short_name": "Gamesmiths",
+  "name": "LuminaFest 2026 · Annual Tech, Art & Culture Summit",
+  "short_name": "LuminaFest",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "logo-mark.svg", "sizes": "any", "type": "image/svg+xml" }
   ],
-  "start_url": "./",
-  "display": "standalone",
-  "theme_color": "#1C1B19",
-  "background_color": "#1C1B19"
+  "theme_color": "#0B1120",
+  "background_color": "#0B1120",
+  "display": "standalone"
 }

@@ -1,37 +1,46 @@
 /*
- * Site-wide settings: club name, logo and header navigation.
+ * Site-wide settings: event brand, logo, navigation pages, and contact metadata.
  */
 
 export const CLUB = {
-  name: 'Gamesmiths',
-  subtitle: 'BEC Digital Arts Club',
-  college: 'Basaveshwar Engineering College, Bagalkot',
+  name: 'LuminaFest',
+  subtitle: 'Innovation, Art & Culture Summit',
+  college: 'Grand Innovation Campus · Bengaluru',
+  location: 'Main Auditorium & Creative Pavilion, Grand Innovation Campus, Bengaluru 560001',
+  meetups: 'November 14–16, 2026 · 9:30 AM – 9:30 PM IST (Three Days Live)',
+  // TODO(launch): update with the exact destination email for form submissions.
+  contactEmail: 'hello@luminafest.example',
 }
 
 export const LOGO = {
-  // The official logo, in /public. `file` is the full logo with the wordmark;
-  // `mark` is the square blacksmith emblem cropped from it for small spots.
-  file: 'logo.webp',
-  mark: 'logo-mark.webp',
-  alt: 'Gamesmiths logo: a blacksmith forging a glowing sword at an anvil, under a banner with a game controller',
+  file: 'logo.svg',
+  mark: 'logo-mark.svg',
+  alt: 'LuminaFest emblem: a radiant geometric starburst prism in cyan, violet, crimson, and amber',
 }
 
-// Relative paths (no leading slash) so they work when the site is served from a
-// sub-folder, e.g. GitHub Pages.
 export const logoSrc = LOGO.file
 export const logoMarkSrc = LOGO.mark
 
-// The "chapter" shown in the header as you scroll. `ids` are the section ids
-// that belong to each chapter, in page order.
+// Top navigation links across pages and key Home sections.
+export const NAV_ITEMS = [
+  { id: 'home', label: 'Home', href: '#/', page: 'home', section: null },
+  { id: 'about', label: 'About', href: '#about', page: 'home', section: 'about' },
+  { id: 'events', label: 'Events', href: '#events', page: 'home', section: 'events' },
+  { id: 'gallery', label: 'Gallery', href: '#/gallery', page: 'gallery', section: null },
+  { id: 'contact', label: 'Contact', href: '#/contact', page: 'contact', section: null },
+]
+
+// Chapters shown in the header as you scroll on the Home page.
 export const CHAPTERS = [
-  { label: 'Intro', ids: ['top'] },
-  { label: 'What we do', ids: ['pillars'] },
-  { label: 'Why we exist', ids: ['about'] },
-  { label: 'Play', ids: ['play'] },
-  { label: 'Build', ids: ['build', 'dev-lab'] },
-  { label: 'Create', ids: ['create', 'art-process', 'art-styles'] },
-  { label: 'House rules', ids: ['rules'] },
-  { label: 'Roadmap', ids: ['events'] },
-  { label: 'The guild', ids: ['guild'] },
-  { label: 'GG', ids: ['finale'] },
+  { label: 'Welcome', ids: ['top'] },
+  { label: 'Highlights', ids: ['pillars'] },
+  { label: 'About', ids: ['about'] },
+  { label: 'Zones', ids: ['play'] },
+  { label: 'Labs', ids: ['build', 'dev-lab'] },
+  { label: 'Showcase', ids: ['create', 'art-process', 'art-styles'] },
+  { label: 'Guidelines', ids: ['rules'] },
+  { label: 'Schedule', ids: ['events'] },
+  { label: 'Team', ids: ['guild'] },
+  { label: 'Cue Studio', ids: ['forge'] },
+  { label: 'Finale', ids: ['finale'] },
 ]

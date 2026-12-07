@@ -1,69 +1,139 @@
 import {
-  GiAnvilImpact,
-  GiCrossedSwords,
-  GiHourglass,
-  GiPaintBrush,
-  GiScrollQuill,
-  GiTrophyCup,
-} from 'react-icons/gi'
+  LuAward,
+  LuCamera,
+  LuCpu,
+  LuFilm,
+  LuMusic,
+  LuSparkles,
+} from 'react-icons/lu'
 
 /*
- * ROADMAP / UPCOMING EVENTS
- * -------------------------
- * Update this list each semester; the roadmap timeline reads from it.
- * Events show in the order listed.
- *
- *   week_or_date  – short label: "Week 3", "12 Oct", "Oct 12–13"…
- *   title         – event name
- *   description   – one short sentence
- *   pillars       – optional tags: any of 'play', 'build', 'create'
- *   icon          – optional Game Icons glyph
- *   now           – set on the current/next event: it gets the "You are here" marker
- *
- * TODO(launch): swap the "Week N" labels for real dates.
+ * FULL FESTIVAL SCHEDULE & EVENT DIRECTORY
+ * ----------------------------------------
+ * Provides complete data for every session on the Home page and links straight
+ * into the Contact / Registration form (`#/contact?event=...`).
  */
 export const EVENTS = [
   {
-    week_or_date: 'Week 1',
-    title: 'Orientation & sign-ups',
-    description: 'Kickoff for the semester.',
-    pillars: ['play', 'build', 'create'],
-    icon: GiScrollQuill,
+    slug: 'opening-keynote',
+    week_or_date: 'Day 1 · Nov 14',
+    dateLabel: 'Saturday, Nov 14, 2026',
+    time: '9:30 AM – 12:30 PM IST',
+    venue: 'Main Auditorium, Grand Innovation Campus',
+    format: 'Keynote Talks + Interactive Light Show Kickoff',
+    entry: 'Free · Open Pass Registration',
+    prizeOrOutcome: 'All-Access Festival Badge + Welcome Kit + Front-Row Seating',
+    status: 'Opening Day',
+    title: 'Opening Keynote & Light Show',
+    description: 'Doors open with a live synchronized stage light projection followed by opening talks from tech founders and visual directors.',
+    highlights: [
+      'Synchronized 360-degree LED projection and acoustic overture at 9:30 AM',
+      'Keynote: "Designing Human-Centered Futures" + live audience Q&A',
+      'Ribbon-cutting for the Arts Pavilion and Innovation Demo Floor',
+    ],
+    pillars: ['play', 'create'],
+    icon: LuSparkles,
     now: true,
   },
   {
-    week_or_date: 'Week 3',
-    title: 'First casual tournament',
-    description: 'Low stakes, high chaos. Come test the waters.',
-    pillars: ['play'],
-    icon: GiCrossedSwords,
-  },
-  {
-    week_or_date: 'Week 5',
-    title: 'Digital Art Workshop begins',
-    description: 'Illustration fundamentals — tablets provided, talent optional.',
-    pillars: ['create'],
-    icon: GiPaintBrush,
-  },
-  {
-    week_or_date: 'Week 6',
-    title: 'Game Dev Bootcamp begins',
-    description: 'Godot fundamentals, in-person, snacks included.',
+    slug: 'ai-robotics-lab',
+    week_or_date: 'Day 1 · Nov 14',
+    dateLabel: 'Saturday, Nov 14, 2026',
+    time: '2:00 PM – 5:30 PM IST',
+    venue: 'Engineering Maker Hall, Block B',
+    format: 'Hands-On Workshop · Guided Hardware & AI Stations',
+    entry: 'Free · Laptops optional (lab rigs provided)',
+    prizeOrOutcome: 'Working Interactive Prototype + Verified Workshop Certificate',
+    status: 'Registration Open',
+    title: 'AI & Robotics Hands-On Lab',
+    description: 'Build vision-guided mini rovers and creative web tools step-by-step alongside experienced lab mentors.',
+    highlights: [
+      'Beginner-friendly stations — zero prior robotics experience needed',
+      'Live sensor calibration, motion tracking & real-time telemetry screen',
+      'Demo your prototype on the main showcase table at 5:00 PM',
+    ],
     pillars: ['build'],
-    icon: GiAnvilImpact,
+    icon: LuCpu,
   },
   {
-    week_or_date: 'Week 10',
-    title: '48-hour Game Jam',
-    description: 'Builders and artists team up, survive on instant noodles.',
+    slug: 'film-photo-expo',
+    week_or_date: 'Day 2 · Nov 15',
+    dateLabel: 'Sunday, Nov 15, 2026',
+    time: '11:00 AM – 4:00 PM IST',
+    venue: 'Creative Arts Pavilion & Micro-Cinema',
+    format: 'Curated Gallery Walk + Micro-Film Screenings',
+    entry: 'Free · Walk-in or Submit Works via Contact Form',
+    prizeOrOutcome: '₹12,000 Jury Choice Awards + Featured Digital Showcase',
+    status: 'Submissions Open',
+    title: 'Short Film & Photo Expo',
+    description: 'Large-format documentary photography prints, interactive projection tunnels, and indie 5-minute short film premieres.',
+    highlights: [
+      'Hourly curated screening blocks followed by director spotlights',
+      'Portrait & street photography print gallery lit for evening viewing',
+      'Live mural painting wall open to all attendees',
+    ],
+    pillars: ['create'],
+    icon: LuFilm,
+  },
+  {
+    slug: 'civic-innovation-sprint',
+    week_or_date: 'Day 2–3 · Nov 15–16',
+    dateLabel: 'Nov 15 (10 AM) – Nov 16 (10 AM), 2026',
+    time: '24-Hour Non-Stop Creative & Engineering Sprint',
+    venue: 'Central Atrium + Overnight Lounge',
+    format: 'Teams of 2–4 (Builders, Designers & Storytellers)',
+    entry: 'Free · Meals, coffee & mentor desk included',
+    prizeOrOutcome: '₹25,000 Innovation Grant + Incubation Fast-Track',
+    status: 'Flagship Event',
+    featured: true,
+    title: '24-Hour Innovation Sprint',
+    description: 'Form a team, pick a real-world campus or sustainability challenge, and pitch a live working solution in 24 hours.',
+    highlights: [
+      'Challenge tracks spanning Civic Tech, Accessibility & Creative Media',
+      '3-round mentor office hours covering product, UX, and storytelling',
+      'Live 4-minute stage demos before industry judges on Day 3 morning',
+    ],
     pillars: ['build', 'create'],
-    icon: GiHourglass,
+    icon: LuCamera,
   },
   {
-    week_or_date: 'Week 14',
-    title: 'Inter-college Championship',
-    description: 'The big one. Bring your A-game and your squad.',
-    pillars: ['play'],
-    icon: GiTrophyCup,
+    slug: 'creator-pitch-finale',
+    week_or_date: 'Day 3 · Nov 16',
+    dateLabel: 'Monday, Nov 16, 2026',
+    time: '1:30 PM – 5:00 PM IST',
+    venue: 'Main Auditorium, Grand Innovation Campus',
+    format: 'Live Stage Finals · 5-Minute Demos + Jury Q&A',
+    entry: 'Open Audience · Free Admission',
+    prizeOrOutcome: '₹30,000 Grand Awards + Creator Spotlight Reel',
+    status: 'Mainstage Event',
+    title: 'Startup & Creator Pitch Finale',
+    description: 'Top finalists from the 24-hour sprint and arts pavilion take the main stage to present bold ideas to a packed auditorium.',
+    highlights: [
+      'Real-time audience live voting alongside expert panel scoring',
+      'Rapid-fire founder feedback and prototype showcase booths',
+      'Award trophies presented across Best Design, Best Tech & Social Impact',
+    ],
+    pillars: ['play', 'build'],
+    icon: LuAward,
+  },
+  {
+    slug: 'closing-symphony-night',
+    week_or_date: 'Day 3 · Nov 16',
+    dateLabel: 'Monday, Nov 16, 2026',
+    time: '6:00 PM – 9:30 PM IST',
+    venue: 'Open-Air Sunset Amphitheater',
+    format: 'Drone Light Choreography + Live Acoustic & Indie Concert',
+    entry: 'Free with Event Pass · Bring friends!',
+    prizeOrOutcome: 'Festival Closing Celebration + Official Aftermovie Screening',
+    status: 'Closing Finale',
+    title: 'Closing Symphony & Drone Show',
+    description: 'Wrap up three unforgettable days under the open sky with indie live bands, synchronized drones, and the weekend aftermovie.',
+    highlights: [
+      '48-drone illuminated sky choreography synced to live synth & strings',
+      'Main-stage performances by featured indie artists & campus bands',
+      'Full 3-day highlight reel premiere on the panoramic LED arch',
+    ],
+    pillars: ['play', 'create'],
+    icon: LuMusic,
   },
 ]
